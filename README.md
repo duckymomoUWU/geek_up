@@ -2,6 +2,7 @@
 # Nền Tảng Đặt Vé Concert
 
 Đây là dự án backend cho bài technical assessment: Concert Ticket Booking Platform.
+
 link github: [https://github.com/duckymomoUWU/geek_up](https://github.com/duckymomoUWU/geek_up)
 
 Dự án tập trung vào thiết kế backend, tính đúng đắn, cấu trúc code, database design, và tài liệu rõ ràng. Đây không phải là hệ thống production-ready.

@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "Concert Ticket Booking Platform",
+    "description": "Local API collection for the Concert Ticket Booking Platform assessment. Run the list/create requests first and copy returned IDs into collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "userId", "value": "replace-with-seed-user-id" },
+    { "key": "concertId", "value": "replace-with-concert-id" },
+    { "key": "ticketCategoryId", "value": "replace-with-ticket-category-id" },
+    { "key": "bookingId", "value": "replace-with-booking-id" },
+    { "key": "bookingIdToCancel", "value": "replace-with-booking-id-to-cancel" },
+    { "key": "adminConcertId", "value": "replace-with-admin-created-concert-id" },
+    { "key": "voucherCode", "value": "FLASH10" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Concerts",
+      "item": [
+        {
+          "name": "List concerts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/concerts?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Get concert detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/concerts/{{concertId}}"
+          }
+        },
+        {
+          "name": "Get ticket categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/concerts/{{concertId}}/ticket-categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create booking without voucher",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"concertId\": \"{{concertId}}\",\n  \"ticketCategoryId\": \"{{ticketCategoryId}}\",\n  \"quantity\": 1,\n  \"idempotencyKey\": \"{{$guid}}\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Create booking with voucher",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"concertId\": \"{{concertId}}\",\n  \"ticketCategoryId\": \"{{ticketCategoryId}}\",\n  \"quantity\": 1,\n  \"voucherCode\": \"{{voucherCode}}\",\n  \"idempotencyKey\": \"{{$guid}}\"\n}"
+            },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "Get booking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Pay booking",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/pay"
+          }
+        },
+        {
+          "name": "Cancel booking",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/bookings/{{bookingIdToCancel}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Concerts",
+      "item": [
+        {
+          "name": "Admin create concert",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Demo Concert\",\n  \"description\": \"Concert created from the Postman collection.\",\n  \"venue\": \"Local Test Venue\",\n  \"startTime\": \"2099-01-01T12:00:00.000Z\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/concerts"
+          }
+        },
+        {
+          "name": "Admin publish concert",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/concerts/{{adminConcertId}}/publish"
+          }
+        },
+        {
+          "name": "Admin create ticket category",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Standard\",\n  \"price\": \"500000\",\n  \"totalQuantity\": 100\n}"
+            },
+            "url": "{{baseUrl}}/admin/concerts/{{adminConcertId}}/ticket-categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vouchers",
+      "item": [
+        {
+          "name": "Admin create voucher",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"POSTMAN10\",\n  \"discountType\": \"PERCENTAGE\",\n  \"discountValue\": \"10\",\n  \"maxUsage\": 100,\n  \"maxUsagePerUser\": 1,\n  \"startsAt\": \"2026-07-01T00:00:00.000Z\",\n  \"endsAt\": \"2099-12-31T23:59:59.000Z\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/vouchers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Bookings",
+      "item": [
+        {
+          "name": "Admin list bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/bookings?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Admin update booking status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELLED\",\n  \"reason\": \"Manual operation from Postman collection\"\n}"
+            },
+            "url": "{{baseUrl}}/admin/bookings/{{bookingIdToCancel}}/status"
+          }
+        }
+      ]
+    }
+  ]
+}
